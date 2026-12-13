@@ -1,0 +1,38 @@
+name: Rust QSearch
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            artifact: qsearch-linux-x64
+            binary: qsearch
+          - runner: macos-15
+            artifact: qsearch-macos-arm64
+            binary: qsearch
+          - runner: windows-2025
+            artifact: qsearch-windows-x64
+            binary: qsearch.exe
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup update stable
+      - run: cargo +stable test --locked --release --manifest-path rust/Cargo.toml
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm ci --prefix legacy
+      - run: npm test --prefix legacy
+      - run: node rust/tests/legacy-compat.mjs rust/target/release/${{ matrix.binary }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: rust/target/release/${{ matrix.binary }}
+          if-no-files-found: error
