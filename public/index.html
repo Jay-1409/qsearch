@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>QSearch · Search text in images</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell top-inner">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">Q</span>QSearch</a>
+        <span class="status" id="state" data-state="indexing" role="status">Connecting</span>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <h1 id="title">Find the words<br>in your images.</h1>
+          <p>Search for text on signs, labels, T-shirts, and more.</p>
+          <form id="search" role="search">
+            <label class="visually-hidden" for="query">Search text in images</label>
+            <div class="search-field">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="query" name="q" type="search" placeholder="Enter your search terms" maxlength="160" autocomplete="off" required>
+              <button type="submit">Search <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </div>
+        <aside class="library" aria-labelledby="library-label">
+          <h2 id="library-label">Image folder</h2>
+          <p id="folder">Loading…</p>
+          <dl>
+            <div><dt>Indexed this scan</dt><dd id="indexed">0</dd></div>
+            <div><dt>Already indexed</dt><dd id="reused">0</dd></div>
+            <div id="failures" hidden><dt>Scan issues</dt><dd id="failed">0</dd></div>
+          </dl>
+          <p class="scan-error" id="scan-error" hidden></p>
+        </aside>
+      </section>
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <h2 id="results-title">Results</h2>
+          <span id="shown" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <p class="results-note" id="note" role="status">Matching images will appear here when you search.</p>
+        <ul class="grid" id="results"></ul>
+        <button class="more" type="button" id="more" hidden>Load more</button>
+      </section>
+    </main>
+  </body>
+</html>
