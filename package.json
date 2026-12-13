@@ -1,0 +1,16 @@
+{
+  "name": "qsearch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node cli.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "sharp": "^0.34.2",
+    "tesseract.js": "^7.0.0"
+  }
+}
